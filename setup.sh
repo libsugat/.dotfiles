@@ -14,6 +14,8 @@ declare -A FILES=(
   ["$HOME/.config/sway"]="$DOTFILES_DIR/desktop/sway"
   ["$HOME/.config/waybar"]="$DOTFILES_DIR/desktop/waybar"
   ["$HOME/.config/swaync"]="$DOTFILES_DIR/desktop/swaync"
+  ["$HOME/.config/nm-sidebar"]="$DOTFILES_DIR/desktop/nm-bm-sidebar"
+  ["$HOME/.config/bm-sidebar/bm-sidebar.css"]="$DOTFILES_DIR/desktop/nm-bm-sidebar/nm-sidebar.css"
   ["$HOME/.config/rofi/"]="$DOTFILES_DIR/desktop/rofi"
   ["$HOME/.config/hypr/hyprlock.conf"]="$DOTFILES_DIR/desktop/hyprlock/hyprlock.conf"
 )

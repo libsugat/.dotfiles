@@ -1,0 +1,71 @@
+/* Libadwaita Palette Overrides (Matches SwayNC & Waybar) */
+@define-color window_bg_color rgba(20, 22, 31, 0.92);
+@define-color window_fg_color #ffffff;
+
+@define-color view_bg_color #1D202B;
+@define-color view_fg_color #ffffff;
+
+@define-color headerbar_bg_color transparent;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_border_color rgba(198, 223, 236, 0.14);
+
+@define-color card_bg_color #1D202B;
+@define-color card_fg_color #ffffff;
+
+@define-color popover_bg_color #1D202B;
+@define-color popover_fg_color #ffffff;
+
+@define-color dialog_bg_color #1D202B;
+@define-color dialog_fg_color #ffffff;
+
+@define-color accent_bg_color #BD3F5A;
+@define-color accent_color #C6DFEC;
+@define-color accent_fg_color #ffffff;
+
+@define-color destructive_bg_color #913B3B;
+@define-color destructive_color #F47571;
+
+/* Typography */
+* {
+  font-family: 'Inter', 'Symbols Nerd Font', sans-serif;
+  font-size: 13px;
+}
+
+/* Cards & Network Rows */
+list.boxed-list {
+  background-color: #1D202B;
+  border: 1px solid rgba(198, 223, 236, 0.14);
+  border-radius: 0.85rem;
+}
+
+list.boxed-list > row {
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+list.boxed-list > row:hover {
+  background-color: #343742;
+}
+
+/* Buttons & Switches */
+button {
+  border-radius: 1rem;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #343742;
+}
+
+switch:checked {
+  background-color: #3B6E9C;
+}
+
+/* Hide Scrollbars to Match SwayNC */
+scrollbar,
+scrollbar trough,
+scrollbar slider {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+}

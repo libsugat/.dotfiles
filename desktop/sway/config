@@ -4,15 +4,8 @@
 #
 # Read `man 5 sway` for a complete reference.
 
-include globals
-
-exec waybar
-exec_always autotiling-rs
-exec ~/.cargo/bin/wl-gammarelay-rs 
-exec_always $startup_scripts/nightlight.sh
-exec nm-applet
-exec kdeconnectd
-exec kdeconnectd-indicator
+include globals.conf
+include startup.conf
 
 ### Output configuration
 #
@@ -30,9 +23,9 @@ output eDP-1 resolution 1920x1080 position 1920,0 scale 1.25
 #
 # Example configuration:
 #
-exec_always swayidle -w \
-         timeout 300 'hyprlock' \
-         timeout 500 'swaymsg "output * power off"' \
+exec swayidle -w \
+         timeout 600 'hyprlock' \
+         timeout 660 'swaymsg "output * power off"' \
          resume 'swaymsg "output * power on"' \
          before-sleep 'hyprlock'
 # This will lock your screen after 300 seconds of inactivity, then turn off
@@ -86,7 +79,7 @@ for_window [window_type="dialog"] floating enable
     bindsym $mod+d exec $menu
 
     # Start Lockscreen
-    # bindsym $mod+l exec hyprlock
+    bindsym $mod+Ctrl+l exec hyprlock
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -243,24 +236,6 @@ bindsym $mod+r mode "resize"
     bindsym $mod+n exec swaync-client -t
 
     bindsym $mod+t exec $dotfiles/desktop/rofi/scripts/powermenu.sh
-
-#
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-# bar {
-#     position top
-
-#     # When the status_command prints a new line to stdout, swaybar updates.
-#     # The default just shows the current date and time.
-#     status_command while date +'%Y-%m-%d %X'; do sleep 1; done
-
-#     colors {
-#         statusline #ffffff
-#         background #323232
-#         inactive_workspace #32323200 #32323200 #5c5c5c
-#     }
-# }
 
 default_border pixel 1
 smart_borders on

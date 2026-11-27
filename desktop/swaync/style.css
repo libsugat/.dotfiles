@@ -1,19 +1,308 @@
 :root {
-    /* --cc-bg: rgba(15, 16, 27, 0.7); /1* background: #0F101B *1/ */
-    /* --noti-border-color: rgba(189, 191, 203, 0.15); /1* foreground: #BDBFCB *1/ */
-    --cc-bg: rgba(15, 16, 27, 0.7); /* kitty background (#0F101B) with alpha */
-    --noti-border-color: rgba(189, 191, 203, 0.15); /* foreground with low alpha */
+  --cc-bg: rgba(20, 22, 31, 0.92);
+  --pill-bg: #1D202B;
+  --pill-hover: #343742;         /* umiBlue */
+  --border-subtle: rgba(198, 223, 236, 0.14);
 
-    --noti-bg: 15, 16, 27; /* background */
-    --noti-bg-alpha: 0.85;
-    --noti-bg-darker: rgb(13, 14, 24); /* darker base */
-    --noti-bg-hover: rgb(52, 55, 66); /* selection background: #343742 */
-    --noti-bg-focus: rgba(187, 93, 125, 0.3); /* #BB5D7D with transparency */
-    --noti-close-bg: rgb(52, 55, 66); /* hover base */
-    --noti-close-bg-hover: rgb(101, 103, 113); /* inactive_tab_foreground */
+  --text-color: #ffffff;
+  --text-muted: #b0bac5;
+  --text-accent: #C6DFEC;        /* tsukiBlue */
 
-    --text-color: rgb(189, 191, 203); /* foreground */
-    --text-color-disabled: rgb(135, 137, 150); /* color7 */
-    --bg-selected: rgb(187, 93, 125); /* color13: signature magenta */
+  --accent-mode: #BD3F5A;        /* #mode */
+  --urgent-bg: #913B3B;          /* umiRed */
+  --urgent-fg: #F47571;          /* kairoRed */
+}
 
+* {
+  font-family: 'Inter', 'FiraCode Nerd Font Propo', 'Font Awesome 6 Free', sans-serif;
+  font-size: 14px;
+  color: var(--text-color);
+  outline: none;
+}
+
+.floating-notifications .notification-row {
+  margin: 10px 12px 0 0;
+}
+
+/* Outer Window & Control Center */
+.blank-window {
+  background: transparent;
+}
+
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list-placeholder {
+  opacity: 0.5;
+}
+
+/* Top Header Row (DND + Clear All aligned flush right) */
+.widget-buttons-grid {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 0 8px 0;
+}
+
+.widget-buttons-grid > flowbox {
+  padding: 0;
+  margin: 0 0 0 165px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild {
+  padding: 0;
+  margin: 0 0 0 6px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: var(--pill-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: var(--pill-hover);
+  border-color: rgba(198, 223, 236, 0.28);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: var(--accent-mode);
+  border-color: var(--accent-mode);
+  color: #ffffff;
+}
+
+/* Notification Wrappers & Group Headers */
+.notification-row,
+.notification-row:focus,
+.notification-row:hover {
+  outline: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 0 0 5px 0;
+  padding: 0;
+}
+
+.notification-background,
+.notification-group {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-group-headers {
+  background: transparent;
+  padding: 0 2px;
+  margin: 0 0 4px 0;
+}
+
+.notification-group-header {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notification-group-buttons > button {
+  background: var(--pill-hover);
+  color: var(--text-accent);
+  border: none;
+  border-radius: 999px;
+  min-width: 24px;
+  min-height: 24px;
+  margin-left: 6px;
+  box-shadow: none;
+}
+
+.notification-group-buttons > button:hover {
+  background: var(--accent-mode);
+  color: #ffffff;
+}
+
+/* Notification Cards (Tighter padding + larger text) */
+.notification {
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 7px 10px;
+  margin: 0;
+  box-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.notification:hover {
+  background: var(--pill-hover);
+  border-color: rgba(198, 223, 236, 0.28);
+}
+
+.notification.critical {
+  border-color: var(--urgent-fg);
+}
+
+.notification.critical .summary,
+.notification.critical .body {
+  color: var(--urgent-fg);
+}
+
+.notification-content {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-content .summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.notification-content .body {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.notification-content .time {
+  font-size: 12px;
+  color: var(--text-accent);
+}
+
+.notification-default-action,
+.notification-action {
+  background: transparent;
+  border: none;
+  border-radius: 0.85rem;
+  padding: 2px;
+  box-shadow: none;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: transparent;
+}
+
+.close-button {
+  background: var(--pill-hover);
+  color: var(--text-accent);
+  border: none;
+  border-radius: 999px;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 4px;
+  box-shadow: none;
+}
+
+.close-button:hover {
+  background: var(--accent-mode);
+  color: #ffffff;
+}
+
+/* Inhibitors Widget */
+.widget-inhibitors {
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 6px 10px;
+  margin: 0 0 6px 0;
+}
+
+.widget-inhibitors > button {
+  background: var(--pill-hover);
+  color: var(--text-accent);
+  border: none;
+  border-radius: 1rem;
+  padding: 3px 10px;
+}
+
+.widget-inhibitors > button:hover {
+  background: var(--accent-mode);
+  color: #ffffff;
+}
+
+/* MPRIS Media Player (Darkened overlay + larger readable text) */
+.widget-mpris {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 6px 0 0 0;
+  box-shadow: none;
+}
+
+.widget-mpris-player {
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.widget-mpris-player > box {
+  background: rgba(15, 16, 24, 0.58); /* Darkens blurred art for text contrast */
+  border-radius: 0.85rem;
+  padding: 8px 10px;
+}
+
+.widget-mpris-album-art {
+  border-radius: 10px;
+  margin-right: 10px;
+  box-shadow: none;
+}
+
+.widget-mpris-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.widget-mpris-subtitle {
+  font-size: 13px;
+  color: #d0d7de;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.widget-mpris > box > button,
+.widget-mpris-player button {
+  background: transparent;
+  border: none;
+  border-radius: 0.85rem;
+  padding: 4px 10px;
+  box-shadow: none;
+}
+
+.widget-mpris > box > button:hover,
+.widget-mpris-player button:hover {
+  background: rgba(52, 55, 66, 0.75);
+}
+
+/* Hide Scrollbar Completely */
+scrollbar,
+scrollbar trough,
+scrollbar slider {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
 }

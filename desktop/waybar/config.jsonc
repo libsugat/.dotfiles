@@ -1,37 +1,63 @@
 // -*- mode: jsonc -*-
 {
-    "layer": "top", // Waybar at top layer
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 6,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 5,
+    // "layer": "top", // Waybar at top layer
     // "position" : "top",
 
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 20, // Waybar height (to be removed for auto height)
+    // "height": 20, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 3, // Gaps between modules (4px)
+    // "spacing": 3, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
         "sway/workspaces",
         "sway/scratchpad",
         "group/cpugp",
         "memory",
-        "mpris",
-        "sway/mode"
+        "sway/mode",
+        "idle_inhibitor",
     ],
     "modules-center": [
         "sway/window"
     ],
     "modules-right": [
-        "idle_inhibitor",
         "bluetooth",
         "network",
-        "backlight",
+        // "backlight",
         "pulseaudio",
         "tray",
         "group/powergp",
         "clock"
     ],
+    // "modules-left": [
+    //     "sway/workspaces",
+    //     "sway/scratchpad",
+    //     "group/cpugp",
+    //     "memory",
+    //     "mpris",
+    //     "sway/mode"
+    // ],
+    // "modules-center": [
+    //     "sway/window"
+    // ],
+    // "modules-right": [
+    //     "bluetooth",
+    //     "network",
+    //     "backlight",
+    //     "pulseaudio",
+    //     "tray",
+        // "group/powergp",
+    //     "clock"
+    // ],
     // Modules configuration
-    // "sway/workspaces": {
-    //     "disable-scroll": true,
+    "sway/workspaces": {
+        "disable-scroll": true,
     //     "all-outputs": true,
     //     "warp-on-scroll": false,
     //     "format": "{name}: {icon}",
@@ -45,7 +71,7 @@
     //         "focused": "",
     //         "default": ""
     //     }
-    // },
+    },
     "group/cpugp" : {
         "orientation" : "horizontal",
         "modules" : [
@@ -125,11 +151,6 @@
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["", "", ""]
     },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
     "battery": {
         "states": {
             // "good": 95,
@@ -166,7 +187,8 @@
         "tooltip-format": "{ifname} via {gwaddr}",
         "format-linked": "{ifname} (No IP) 󰈀 ",
         "format-disconnected": "Disconnected 󰖪",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "on-click-right": "nm-sidebar --toggle"
     },
     "bluetooth": {
         // "controller": "controller1", // specify the alias of the controller if there are more than 1 on the system
@@ -179,7 +201,8 @@
         // "tooltip-format": "{controller_alias}\t{controller_address}",
         // "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
         "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "bm-sidebar --toggle"
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
@@ -225,3 +248,4 @@
 		}
     }
 }
+
