@@ -71,7 +71,8 @@ run_cmd() {
 			amixer set Master mute
 			systemctl suspend
 		elif [[ $1 == '--logout' ]]; then
-            swaymsg exit
+            # swaymsg exit
+            niri msg action quit --skip-confirmation
 		fi
 	else
 		exit 0

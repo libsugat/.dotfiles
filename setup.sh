@@ -12,12 +12,14 @@ declare -A FILES=(
   ["$HOME/.config/starship.toml"]="$DOTFILES_DIR/starship.rs/starship.toml"
   ["$HOME/.zshrc"]="$DOTFILES_DIR/zsh/.zshrc"
   ["$HOME/.config/sway"]="$DOTFILES_DIR/desktop/sway"
+  ["$HOME/.config/niri"]="$DOTFILES_DIR/desktop/niri"
   ["$HOME/.config/waybar"]="$DOTFILES_DIR/desktop/waybar"
   ["$HOME/.config/swaync"]="$DOTFILES_DIR/desktop/swaync"
   ["$HOME/.config/nm-sidebar"]="$DOTFILES_DIR/desktop/nm-bm-sidebar"
   ["$HOME/.config/bm-sidebar/bm-sidebar.css"]="$DOTFILES_DIR/desktop/nm-bm-sidebar/nm-sidebar.css"
   ["$HOME/.config/rofi/"]="$DOTFILES_DIR/desktop/rofi"
   ["$HOME/.config/hypr/hyprlock.conf"]="$DOTFILES_DIR/desktop/hyprlock/hyprlock.conf"
+  ["$HOME/.config/hypr/hypridle.conf"]="$DOTFILES_DIR/desktop/hypridle/hypridle.conf"
 )
 echo "⚠️ Warning: This will overwrite existing config files:"
 for target in "${!FILES[@]}"; do

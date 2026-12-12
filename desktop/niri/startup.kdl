@@ -1,0 +1,20 @@
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+// This line starts waybar, a commonly used bar for Wayland compositors.
+spawn-at-startup "waybar"
+spawn-at-startup "hypridle"
+spawn-at-startup "kdeconnectd"
+spawn-at-startup "nm-sidebar" "--background"
+spawn-at-startup "bm-sidebar" "--background"
+spawn-at-startup "swaync"
+
+spawn-sh-at-startup "swaybg -m fill -i ~/.dotfiles/images/background.jpg"
+
+spawn-at-startup "wl-gammarelay-rs" "run" // Nightlight
+spawn-sh-at-startup "~/.dotfiles/scripts/startup-scripts/nightlight.sh"
+
+// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

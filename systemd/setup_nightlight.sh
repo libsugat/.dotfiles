@@ -19,7 +19,7 @@ echo "Reloading systemd user daemon..."
 systemctl --user daemon-reload
 
 echo "Enabling and starting timers if not already enabled..."
-for timer_path in "$DOTFILES_TIMERS_DIR/timers"/*.timer; do
+for timer_path in "$DOTFILES_SYSTEMD/timers"/*.timer; do
   timer_name=$(basename "$timer_path")
   if ! systemctl --user is-enabled --quiet "$timer_name"; then
     echo "Enabling and starting timer: $timer_name"

@@ -50,8 +50,46 @@ input "*" {
 
 focus_follows_mouse yes
 input type:keyboard {
-    xkb_options caps:swapescape,ctrl:swap_lalt_lctl,ctrl:swap_ralt_rctl
+    # NOTE: Do NOT uncomment xkb_options below!
+    # Key swaps (Caps<->Esc, Left/Right Ctrl<->Alt) are handled at the kernel
+    # evdev level via udev hwdb so raw-input apps (e.g., GeForce NOW) work properly
+    # and don't double-swap with Sway.
+    #
+    # To set up on a new Linux machine:
+    #   1. Clear any localectl XKB options:
+    #      sudo localectl set-x11-keymap us pc105 "" ""
+    #
+    #   2. Create /etc/udev/hwdb.d/90-custom-keyboard.hwdb with:
+    #
+    #      # Built-in Laptop Keyboard (AT / PS2 scan codes)
+    #      evdev:atkbd:dmi:*
+    #       KEYBOARD_KEY_3a=esc
+    #       KEYBOARD_KEY_01=capslock
+    #       KEYBOARD_KEY_1d=leftalt
+    #       KEYBOARD_KEY_38=leftctrl
+    #       KEYBOARD_KEY_e01d=rightalt
+    #       KEYBOARD_KEY_e038=rightctrl
+    #       KEYBOARD_KEY_9d=rightalt
+    #       KEYBOARD_KEY_b8=rightctrl
+    #
+    #      # External USB / Bluetooth Keyboards (HID Usage Page 0x07 scan codes)
+    #      evdev:input:b*v*p*
+    #       KEYBOARD_KEY_70039=esc
+    #       KEYBOARD_KEY_70029=capslock
+    #       KEYBOARD_KEY_700e0=leftalt
+    #       KEYBOARD_KEY_700e2=leftctrl
+    #       KEYBOARD_KEY_700e4=rightalt
+    #       KEYBOARD_KEY_700e6=rightctrl
+    #
+    #      (Note: single leading space before every KEYBOARD_KEY_ line is required)
+    #
+    #   3. Apply to kernel:
+    #      sudo systemd-hwdb update && sudo udevadm trigger --sysname-match="event*"
+    #
+    # Cant do above try this trick: 
+    # xkb_options caps:swapescape,ctrl:swap_lalt_lctl,ctrl:swap_ralt_rctl
 }
+
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
 

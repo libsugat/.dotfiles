@@ -8,14 +8,17 @@ if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
     PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 fi
 export PATH
-# paths for mpi
-export PATH=/usr/lib64/openmpi/bin:$PATH
-export LD_LIBRARY_PATH=/usr/lib64/openmpi/lib:$LD_LIBRARY_PATH
 
 # Lines configured by zsh-newuser-install
 HISTFILE=~/.histfile
-HISTSIZE=1000
-SAVEHIST=1000
+HISTSIZE=100000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY       # Records timestamps for yearly filtering
+setopt HIST_EXPIRE_DUPS_FIRST # Trims duplicates first if the limit is ever hit
+setopt HIST_IGNORE_DUPS       # Skips consecutive identical commands
+setopt HIST_IGNORE_SPACE      # Commands starting with a space won't be logged
+setopt SHARE_HISTORY          # Syncs history across multiple terminal windows
+
 bindkey -e
 # End of lines configured by zsh-newuser-install
 # The following lines were added by compinstall
@@ -41,7 +44,11 @@ alias fan-show='sudo bash -c "cat /sys/devices/platform/asus-nb-wmi/hwmon/hwmon3
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # Auto Suggestion
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_STRATEGY=(match_prev_cmd history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+ZSH_AUTOSUGGEST_USE_ASYNC=1
+ZSH_AUTOSUGGEST_HISTORY_IGNORE="(cd *|rm *|ls *|pkill *)"
 
 bindkey '^I' complete-word
 bindkey '^@' autosuggest-accept
